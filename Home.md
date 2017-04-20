@@ -1,3 +1,5 @@
 Welcome to the alloy wiki!
 
-```$post = Alloy::Post::get(100);```
+```php
+$post = Alloy::Post::get(100);
+```
