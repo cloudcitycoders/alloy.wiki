@@ -27,7 +27,7 @@ Alloy::Constant( $constant );
 ## Example
 
 ```php
-$blog_url = Alloy::Constant('blog_url');
+$site_url = Alloy::Constant('site_url');
 ```
 
 The above would output the URL string stored in `siteurl`.
