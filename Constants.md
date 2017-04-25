@@ -32,6 +32,10 @@ $site_url = Alloy::Constant('site_url');
 
 The above would output the URL string stored in `siteurl`.
 
+## Changing Values
+
+You can change the output of these constants through the `/alloy/config/constants.config.php` file. Simply change the value of the constant you want to modify and save the file.
+
 ## Changelog
 
 - Since 0.1.0
