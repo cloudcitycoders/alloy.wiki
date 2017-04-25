@@ -43,21 +43,67 @@ _(string)(optional)_ The media that this stylesheet has been defined for. Only w
 **in_footer**
 _(string)(optional)_ Whether to load the script in the bottom of the page document or not. Unlike WordPress the default here is set to true. Only when the `type` is set to `js`.
 
-## Example
+**data**
+_(array)(optional)_ If you're adding a JavaScript file that requires data to be passed to it via `wp_localize_script()` you can set it up here. The array must have two keys. `handle` which will be the name of the object passed to the JavaScript file and `data` which will be the actual data sent to the JavaScript file. See below for an example.
+
+## Example — Adding a CSS file
 
 ```php
-add_action( 'init', function() {
+add_action('wp_enqueue_scripts', function() {
 
-  Alloy::Post_Type('new', array(
-    'label' => 'Team',
-    'slug' => 'team-members',
-    'supports' => array('title', 'editor', 'thumbnail')
+  Alloy::Asset('new', array(
+    'type' => 'css',
+    'handle' => 'application.css'
   ));
 
-} );
+});
 ```
 
-The above example will register a post type with the label "Team", the slug "team-members" and it will display on the post edit screen the title, editor and featured image fields.
+## Example — Adding a JavaScript file
+
+```php
+add_action('wp_enqueue_scripts', function() {
+
+  Alloy::Asset('new', array(
+    'type' => 'js',
+    'handle' => 'main.js'
+  ));
+
+});
+```
+
+## Example — Adding a Remote JavaScript file
+
+```php
+add_action('wp_enqueue_scripts', function() {
+
+  Alloy::Asset('new', array(
+    'type' => 'js',
+    'handle' => 'jquery',
+    'src' => '//ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js'
+  ));
+
+});
+```
+
+## Example — Adding data to a JavaScript file
+
+```php
+add_action('wp_enqueue_scripts', function() {
+
+  Alloy::Asset('new', array(
+    'type' => 'js',
+    'handle' => 'main.js',
+    'data' => array(
+      'handle' => 'myajax',
+      'data' => array(
+        'ajax_url' => admin_url( 'admin-ajax.php' )
+      )
+    )
+  ));
+
+});
+```
 
 ## Changelog
 
