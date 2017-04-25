@@ -22,7 +22,7 @@ add_action( 'wp_enqueue_scripts', function() {
 
 ## Arguments
 
-*type* 
+**type** 
 _(string)(required)_ The type of file being enqueued. Either `css` or `js`. 
 
 ## Example
