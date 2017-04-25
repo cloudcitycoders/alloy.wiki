@@ -11,7 +11,7 @@ Alloy::Constant( $constant );
 ## Parameters
 
 **$constant**
-(string) (required) The variable you want to access. _Example: blog_url_
+(string) (required) The variable you want to access. _Example: site_url_
 
 ## Available Constants
 
