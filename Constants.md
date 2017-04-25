@@ -15,9 +15,14 @@ Alloy::Constant( $constant );
 
 ## Available Constants
 
-
-* theme_url
-* theme_dir
+* `site_title` The title of the WordPress instance.
+* `site_url` The URL of the WordPress instance. 
+* `theme_url` The URL to the active theme.
+* `theme_dir` The directory path to the active theme.
+* `assets_url` The URL to the assets directory that contains CSS, JavaScript and media files.
+* `css_url` The URL to the CSS directory inside the assets folder.
+* `js_url` The URL to the JavaScript directory inside the assets folder.
+* `media_url` The URL to the folder that contains images, videos and other media inside the assets folder.
 
 ## Example
 
