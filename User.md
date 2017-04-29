@@ -34,18 +34,20 @@ You can return the following built in WordPress fields for a given user:
 ## Example
 
 ```php
-add_action( 'init', function() {
-
-  Alloy::Post_Type('new', array(
-    'label' => 'Team',
-    'slug' => 'team-members',
-    'supports' => array('title', 'editor', 'thumbnail')
-  ));
-
-} );
+$user = Alloy::User('get', array(
+  'query' => array(
+    'ID' => 1
+  ),
+  'return' => array(
+    'user_email',
+    'ID',
+    'User Settings',
+    'avatar'
+  )
+));
 ```
 
-The above example will register a post type with the label "Team", the slug "team-members" and it will display on the post edit screen the title, editor and featured image fields.
+The above example will return the ID, email, any fields from the "User Settings" field group, and the custom field "avatar" for the user with the ID of 1.
 
 ## Changelog
 
