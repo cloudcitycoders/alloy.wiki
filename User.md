@@ -5,23 +5,31 @@ Return selected data for a specified user.
 ## Usage
 
 ```php
-$user = Alloy::User('get', array(
-  'query' => array(
-    'ID' => 1
-  ),
-  'return' => array
-    'ID'
-  )
-));
+$user = Alloy::User($action, $args);
 ```
 
 ## Parameters
 
 **$action**
-(string) (required) Right now the Post_Type class only accepts "new" as the action. This tells it you are registering a new post type.
+(string) (required) Right now the User class only accepts "get" as the action. This tells it you are requesting data.
 
 **$args**
-(array) (required) An array of arguments. "label" must always be defined. You may pass any argument from [register_post_type](https://codex.wordpress.org/Function_Reference/register_post_type) into this array. Alloy by default will use the label to generate the slug for this post type. If you'd like to have a different slug simply pass a "slug" key in via the `$args` array. `public` is set to true by default unlike the `register_post_type` default. This can be overwritten.
+(array) (required) An array of arguments using the Alloy [data request syntax](https://github.com/cloudcitycoders/alloy/wiki/Data-Request-Syntax).
+
+## Presets
+
+You can return the following built in WordPress fields for a given user:
+
+* ID
+* user_nicename
+* user_email
+* user_url
+* user_registered
+* display_name
+* first_name
+* last_name
+* nickname
+* description
 
 ## Example
 
