@@ -44,6 +44,10 @@ Alloy::Fieldset('register', array(
 
 The above example will add a "Post Options" section containing a field for Sub Title to any edit post screen for the `post` post type.
 
+## Related
+
+* [Alloy::Fieldset](https://github.com/cloudcitycoders/alloy/wiki/Fieldset)
+
 ## Changelog
 
 - Since 0.1.0
