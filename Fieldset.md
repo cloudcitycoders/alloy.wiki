@@ -18,23 +18,31 @@ add_action( 'init', function() {
 (string) (required) Right now the Fieldset class only accepts "register" as the action. This tells it you are registering a new group of fields.
 
 **$args**
-(array) (required) An array of arguments. `group_args` and `fields` must be present within this array.
+(array) (required) An array of arguments. `group_args` and `fields` must be present within this array. `group_args` requires the `title` to be set. You can pass any [ACF group settings variables](https://www.advancedcustomfields.com/resources/register-fields-via-php/#group-settings) to this array. `fields` will accept a list of Alloy::Field calls.
 
 ## Example
 
 ```php
-add_action( 'init', function() {
-
-  Alloy::Post_Type('new', array(
-    'label' => 'Team',
-    'slug' => 'team-members',
-    'supports' => array('title', 'editor', 'thumbnail')
-  ));
-
-} );
+Alloy::Fieldset('register', array(
+  'group_args' => array(
+    'title' => 'Post Options',
+    'location' => array(
+      array(
+        array(
+          'param' => 'post_type',
+          'operator' => '==',
+          'value' => 'post'
+        )
+      )
+    )
+  ),
+  'fields' => array(
+    Alloy::Field( 'text', 'Sub Title', 'sub_title' )
+  )
+));
 ```
 
-The above example will register a post type with the label "Team", the slug "team-members" and it will display on the post edit screen the title, editor and featured image fields.
+The above example will add a "Post Options" section containing a field for Sub Title to any edit post screen for the `post` post type.
 
 ## Changelog
 
