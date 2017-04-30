@@ -57,6 +57,8 @@ Alloy::Field( 'repeater', 'Slides', 'slides' array(
 ) )
 ```
 
+The above example would create a repeater field for a slider. It would allow for a maximum of 5 slides.
+
 ## Related
 
 * [Alloy::Fieldset](https://github.com/cloudcitycoders/alloy/wiki/Fieldset)
