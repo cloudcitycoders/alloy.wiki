@@ -18,7 +18,7 @@ add_action( 'init', function() {
 (string) (required) Right now the Fieldset class only accepts "register" as the action. This tells it you are registering a new group of fields.
 
 **$args**
-(array) (required) An array of arguments. `group_args` and `fields` must be present within this array. `group_args` requires the `title` to be set. You can pass any [ACF group settings variables](https://www.advancedcustomfields.com/resources/register-fields-via-php/#group-settings) to this array. `fields` will accept a list of Alloy::Field calls.
+(array) (required) An array of arguments. `group_args` and `fields` must be present within this array. `group_args` requires the `title` to be set. You can pass any [ACF group settings variables](https://www.advancedcustomfields.com/resources/register-fields-via-php/#group-settings) to this array. `fields` will accept a list of [Alloy::Field](https://github.com/cloudcitycoders/alloy/wiki/Field) calls.
 
 ## Example
 
