@@ -1,48 +1,61 @@
 ## Description
 
-Create a group of custom fields. This requires the Advanced Custom Fields plugin to be active. This must be called from a globally accessible file such as `functions.php`.
+Define a custom field as part of a field group. This must be used within a `fields` or `sub_fields` array as part of [Alloy::Fieldset](https://github.com/cloudcitycoders/alloy/wiki/Fieldset).
 
 ## Usage
 
 ```php
-add_action( 'init', function() {
-
-  Alloy::Fieldset( $action, $args );
-
-} );
+Alloy::Field( $type, $label, $name, $args );
 ```
 
 ## Parameters
 
-**$action**
-(string) (required) Right now the Fieldset class only accepts "register" as the action. This tells it you are registering a new group of fields.
+**$type**
+(string) (required) The type of field being registered. _Example: textarea_
+
+**$label**
+(string) (required) The label of the field. This is what people see.
+
+**$name**
+(string) (required) The name of the field. This is what you use when getting the field value. 
 
 **$args**
-(array) (required) An array of arguments. `group_args` and `fields` must be present within this array. `group_args` requires the `title` to be set. You can pass any [ACF group settings variables](https://www.advancedcustomfields.com/resources/register-fields-via-php/#group-settings) to this array. `fields` will accept a list of Alloy::Field calls.
+(array) (optional) An array of Advanced Custom Fields args for that particular field.
 
-## Example
+## Example — A Text Field
 
 ```php
-Alloy::Fieldset('register', array(
-  'group_args' => array(
-    'title' => 'Post Options',
-    'location' => array(
-      array(
-        array(
-          'param' => 'post_type',
-          'operator' => '==',
-          'value' => 'post'
-        )
-      )
-    )
-  ),
-  'fields' => array(
-    Alloy::Field( 'text', 'Sub Title', 'sub_title' )
-  )
-));
+Alloy::Field( 'text', 'Sub Title', 'sub_title' )
 ```
 
-The above example will add a "Post Options" section containing a field for Sub Title to any edit post screen for the `post` post type.
+## Example — A Select Field
+
+```php
+Alloy::Field( 'select', 'Color Options', 'sub_title' array( 
+  'choices' => array(
+    'red' => 'Red',
+    'blue' => 'Blue'
+  )
+) )
+```
+
+## Example — A Repeater Field
+
+```php
+Alloy::Field( 'repeater', 'Slides', 'slides' array( 
+  'button_label' => 'Add Slide',
+  'max' => '5',
+  'layout' => 'block',
+  'sub_fields' => array(
+    Alloy::Field( 'text', 'Title', 'title' ),
+    Alloy::Field( 'textarea', 'Description', 'description' ),
+    Alloy::Field( 'image', 'Background Image', 'bg_image', array(
+      'instructions' => 'Dimensions: 1500 x 750',
+      'return_format' => 'url'
+    ) ),
+  )
+) )
+```
 
 ## Related
 
