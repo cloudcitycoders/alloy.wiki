@@ -52,7 +52,7 @@ Alloy::Field( 'repeater', 'Slides', 'slides' array(
     Alloy::Field( 'image', 'Background Image', 'bg_image', array(
       'instructions' => 'Dimensions: 1500 x 750',
       'return_format' => 'url'
-    ) ),
+    ) )
   )
 ) )
 ```
