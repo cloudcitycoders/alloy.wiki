@@ -59,6 +59,33 @@ Alloy::Field( 'repeater', 'Slides', 'slides' array(
 
 The above example would create a repeater field for a slider. It would allow for a maximum of 5 slides.
 
+## Example — A Flexible Content Field
+
+```php
+Alloy::Field('flexible_content', 'Page Builder', 'page_builder', array(
+  'button_label' => 'Add Module',
+  'layouts' => array(
+    Alloy::Layout( 'Hero', 'hero', array(
+      'sub_fields' => array(
+        Alloy::Field( 'text', 'Title', 'title' ),
+        Alloy::Field( 'textarea', 'Description', 'description' ),
+        Alloy::Field( 'image', 'Background Image', 'bg_image', array(
+          'instructions' => 'Dimensions: 1500 x 750',
+          'return_format' => 'url'
+        ) ),
+      )
+    ) ),
+    Alloy::Layout( 'Content', 'content', array(
+      'sub_fields' => array(
+        Alloy::Field( 'wysiwyg', 'Content', 'content' ),
+      )
+    ) ),
+  )
+) )
+```
+
+The above example would add a Flexible Content field with hero and content sections.
+
 ## Related
 
 * [Alloy::Fieldset](https://github.com/cloudcitycoders/alloy/wiki/Fieldset)
